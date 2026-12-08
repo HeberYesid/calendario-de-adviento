@@ -1,1 +1,5 @@
 /capturas/
+/assets/fotos/
+/assets/videos/
+/assets/audio/*
+!/assets/audio/caja-musical.wav

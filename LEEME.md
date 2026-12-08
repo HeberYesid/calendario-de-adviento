@@ -18,6 +18,6 @@ Mientras falten archivos, el día 9 muestra un aviso, el 15 permite jugar con el
 
 ## Compartir el regalo
 
-La copia es local. Cuando elijas alojamiento, los archivos de la web son `index.html`, los tres archivos JavaScript, los tres CSS y la carpeta `assets/`. Las imágenes de `capturas/` documentan las pruebas y pueden quedarse en tu equipo.
+El repositorio público incluye el código, las dedicatorias, las ilustraciones botánicas y la música de fondo. Para completar una copia recién clonada con tus materiales, crea las carpetas correspondientes y coloca la foto del día 2 en `assets/fotos/bajo-las-luces.jpg`, el recorte para el juego del día 11 en `assets/fotos/estrella.jpg` y la canción del día 3 en `assets/audio/dia-03.mp3`. Git excluye esos archivos, las grabaciones y las capturas.
 
 El dispositivo guarda las marcas de lectura. El calendario también protege los enlaces directos durante el uso normal. Como el regalo es una web estática, cambiar el reloj o inspeccionar sus archivos permite descubrir sorpresas futuras.
