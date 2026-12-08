@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e8">
+  <title>Calendario de Adviento · Para Amorcito</title>
+  <link rel="icon" href="assets/laminas/peonia.png">
+  <link rel="stylesheet" href="album.css">
+  <link rel="stylesheet" href="dias-a.css">
+  <link rel="stylesheet" href="dias-b.css">
+  <script defer src="dias-a.js"></script>
+  <script defer src="dias-b.js"></script>
+  <script defer src="album.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <a class="marca" href="#portada" aria-label="Para Amorcito, volver a la portada">
+      <span class="sello" aria-hidden="true">❧</span> Para Amorcito
+    </a>
+    <div class="ajustes">
+      <button id="sonido" type="button" aria-pressed="false" aria-label="Sonido" title="Activar sonido">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="apagado" d="m16 10 4 4m0-4-4 4"/><path class="encendido" d="M15.5 9a4 4 0 0 1 0 6m2.8-9a8 8 0 0 1 0 12"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1"></main>
+  <footer class="pie">
+    <span class="ornamento" aria-hidden="true">❦</span><span>Quise hacerte este detalle de todo corazón espero te guste mi vida</span>
+  </footer>
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+  <audio id="musica" src="assets/audio/caja-musical.wav" loop preload="none"></audio>
+  <noscript>Activa JavaScript para abrir las páginas de este calendario de adviento.</noscript>
+</body>
+</html>

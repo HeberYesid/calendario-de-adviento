@@ -1,0 +1,143 @@
+:root {
+  --papel:#f8f3e8; --hoja:#fffaf0; --pino:#263e32; --tinta:#283c31;
+  --suave:#655e50; --vino:#804552; --oro:#ae8e50; --linea:#d1c7b3;
+  --serif: "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --util: "Segoe UI",system-ui,sans-serif;
+  color:var(--tinta); font-family:var(--serif); background:var(--papel);
+}
+* {box-sizing:border-box}
+body {margin:0; min-height:100vh; min-height:100svh; display:flex; flex-direction:column;
+  background:radial-gradient(ellipse at 71% 51%,#e7dfcc80,transparent 46%),var(--papel);
+}
+body::before {content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.16;background-image:url("assets/laminas/papel.png")}
+a {color:inherit;text-underline-offset:.25em}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+button {background:#faf4e7;border:1px solid #b4a98e;color:var(--pino);padding:.57em .95em;border-radius:4px;min-height:44px}
+button:hover:not(:disabled) {background:#efe6d3}
+button:disabled {cursor:default}
+:where(input:not([type=range],[type=checkbox],[type=radio]),textarea,select) {border:1px solid #96896e;border-radius:3px;background:#fffcf4;color:var(--tinta);max-width:100%;padding:.65em}
+textarea {width:100%;min-height:6rem}
+img,video,canvas {max-width:100%}
+:focus-visible {outline:3px solid #984b57;outline-offset:4px}
+main:focus {outline:0}
+.saltar,.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar:focus {width:auto;height:auto;overflow:visible;clip-path:none;z-index:12;left:1rem;top:.5rem;background:var(--hoja);padding:1rem}
+.aviso:not(:empty) {position:fixed;z-index:10;bottom:1rem;left:50%;transform:translateX(-50%);padding:.7rem 1rem;max-width:calc(100% - 2rem);width:max-content;background:var(--pino);color:var(--hoja);border-radius:4px;font:.9rem/1.4 var(--util);box-shadow:0 3px 12px #29332a30}
+.cabecera,.pie {width:min(1200px,calc(100% - 9vw));margin-inline:auto;display:flex;align-items:center;justify-content:space-between}
+.cabecera {min-height:82px;border-bottom:1px solid var(--linea);gap:1rem}
+.marca {display:flex;align-items:center;gap:.7rem;text-decoration:none;font-style:italic;font-size:1.35rem}
+.sello {display:grid;place-items:center;border:1px solid #aaa082;border-radius:50%;width:34px;height:34px;color:#5d6650;font-size:1.5rem;line-height:1}
+.ajustes {display:flex;align-items:center}
+.ajustes button {width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;padding:0;color:#716d60}
+.ajustes button:hover,.ajustes button:focus-visible {color:var(--pino);background:#e9e4d5}
+.ajustes svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ajustes [aria-pressed=false] .encendido,.ajustes [aria-pressed=true] .apagado {display:none}
+#contenido {flex:1;width:100%}
+.portada {min-height:calc(100svh - 148px);max-width:1080px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:clamp(35px,6vh,80px) 4%}
+.rotulo,.edicion,.fecha-pagina,.encabezado-hoja,.barra-libro,.casilla small {font-family:var(--util)}
+.rotulo,.edicion,.fecha-pagina,.encabezado-hoja {font-size:.69rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.rotulo {display:flex;gap:.7rem;align-items:center;color:var(--vino);margin:0 0 1.4rem}
+h1,h2,h3,p,figure {margin-top:0}
+.invitacion h1 {font-family:Georgia,serif;font-size:clamp(4.3rem,6.8vw,6.5rem);font-weight:400;line-height:.97;letter-spacing:-.072em;margin:0 0 1.65rem}
+.invitacion h1 em {font-weight:400;color:#435341}
+.punto {color:var(--vino)}
+.dedicatoria {font-size:clamp(1.12rem,1.52vw,1.33rem);line-height:1.55;max-width:26rem;color:#595749;margin:0 0 2rem}
+.pista-apertura {font:italic .97rem var(--serif);color:var(--suave);margin:0}
+.naturaleza {position:relative;isolation:isolate;display:grid;place-items:center;perspective:1100px;padding:13px 3% 16px 0}
+.libro {display:block;position:relative;width:min(91%,348px);aspect-ratio:.733;transform:rotate(4deg);text-decoration:none;color:#e5cf95;transition:transform .4s;z-index:1}
+.libro:hover {transform:rotate(2deg) translateY(-3px)}
+.libro::before {content:"";position:absolute;inset:6px -5px -6px 1px;background:repeating-linear-gradient(0deg,#e3d4af 0 1px,#f1e5c9 1px 3px);border:2px solid #524c36;border-radius:6px 10px 8px 6px;box-shadow:9px 15px 17px -9px #342d2159,20px 34px 38px -18px #433b2766}
+.tapa {position:absolute;inset:0;overflow:hidden;display:flex;padding:6% 5.8% 6% 9%;border-radius:5px 9px 8px 5px;
+  background:linear-gradient(90deg,#152b22 0,#41513a 1.6%,#1b3328 3.2%,transparent 4.3%,#142a2099 5%,transparent 7%),
+  repeating-linear-gradient(6deg,#eaf0d60a 0 1px,transparent 1px 3px),repeating-linear-gradient(94deg,#070b080f 0 1px,transparent 1px 3px),#304a39;
+  border:1px solid #2b3829;box-shadow:inset 0 0 12px #15291d88,inset 2px 2px 2px #76816488}
+.recuadro {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border:1px solid #b99f67;outline:1px solid #8d815b;outline-offset:-5px;background:radial-gradient(ellipse,#8e9c6714,transparent 70%);padding:8% 3%;text-shadow:0 1px 1px #111}
+.recuadro::before,.recuadro::after {content:"✧";position:absolute;font-size:.76rem;color:#d2bd84;background:#324c3b;line-height:1;padding:0 .35rem;left:50%;transform:translateX(-50%)}
+.recuadro::before {top:-.4rem}.recuadro::after {bottom:-.4rem}
+.edicion {font-size:clamp(.5rem,.8vw,.67rem);letter-spacing:.19em;margin-bottom:3%}
+.grabado {display:block;width:63%;height:55%;object-fit:contain;filter:drop-shadow(0 1px 1px #10271d)}
+.letra {font:italic clamp(1.4rem,2.75vw,2.3rem)/1.2 Georgia,serif;letter-spacing:-.035em;text-align:center;margin:.4rem 0}
+.adorno {font-family:Georgia,serif;font-size:1.5rem}
+.cinta {position:absolute;right:17%;top:94%;width:23px;height:17%;background:linear-gradient(90deg,#67353d,#93565a 40%,#723944);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform:rotate(-3deg);z-index:-1}
+.ficha-suelta {position:absolute;background:#eee4cb;border:1px solid #d4c7a9;width:44%;height:61%;right:-1%;bottom:-1%;transform:rotate(14deg);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:10px;box-shadow:4px 8px 17px #40372320}
+.ficha-suelta::after {content:"";position:absolute;inset:7px;border:1px solid #b8a783}
+.ficha-suelta img {height:68%;width:100%;object-fit:contain;opacity:.8}
+.ficha-suelta i {color:#65583e;font-size:1.1rem;margin-bottom:.25rem}
+.pie {min-height:66px;justify-content:center;text-align:center;border-top:1px solid var(--linea);font:italic 1rem/1.4 var(--serif);color:var(--suave);gap:.65rem;padding:.6rem 0}
+.ornamento {font:1.4rem Georgia,serif;color:#88734d}
+.interior {max-width:1090px;margin:auto;padding:1.2rem 4% 3rem}
+.barra-libro {display:flex;align-items:center;justify-content:space-between;color:var(--suave);font-size:.8rem;margin-bottom:.7rem}
+.barra-libro a,.cerrar {min-height:44px;display:inline-flex;align-items:center;gap:.6rem}
+.pliego {display:grid;grid-template-columns:1fr 1fr;border-radius:5px 9px 8px 5px;background:var(--hoja);border:1px solid #b8ac90;box-shadow:0 3px #ded3b9,0 5px #82785d,0 7px #2c4433,0 14px 24px #51422724}
+.hoja {min-width:0;padding:clamp(20px,3.4vw,46px);background:linear-gradient(90deg,transparent 90%,#82704919);border-radius:inherit}
+.hoja+.hoja {background:linear-gradient(90deg,#88754b23,transparent 9%);border-left:1px solid #cabd9f}
+.hoja h1 {font:400 clamp(2.1rem,3.8vw,3.4rem)/1.02 Georgia,serif;letter-spacing:-.055em;margin-bottom:1.15rem}
+.hoja h1 em {font-weight:400;color:#50614e}
+.hoja .rotulo {margin-bottom:.65rem}
+.capitulo {padding:.7rem 0 .5rem;border-top:1px solid var(--linea)}
+.capitulo h2 {display:flex;align-items:center;gap:.45rem;margin:0 0 .45rem;font:italic 1.28rem var(--serif)}
+.capitulo .flor {height:36px;width:28px;object-fit:contain}
+.capitulo small {margin-left:auto;font:.67rem var(--util);color:var(--suave)}
+.casillas {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.casilla {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-height:60px;border:1px solid #a0a58b;border-radius:3px;background:#e8ecde;text-decoration:none}
+a.casilla:hover {background:#dbe3d2;border-color:var(--pino)}
+.casilla strong {font:400 1.48rem Georgia,serif}
+.casilla small {margin:0;font-size:.66rem;color:#4c594b}
+.casilla.cerrada {color:#736854;border:1px dashed #c3b8a3;background:#f6f1e5}
+.casilla.cerrada small {color:#706655}
+.casilla.leida {background:#d9e3d2;border-color:#84957d}
+.encabezado-hoja {display:flex;justify-content:center;align-items:center;gap:.9rem;color:#72664f;text-align:center}
+.continuidad {display:flex;flex-direction:column;justify-content:flex-end}
+.lamina {display:flex;flex-direction:column;align-items:flex-start}
+.lamina figure {margin:1rem 0;align-self:center;text-align:center;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lamina .flor {width:clamp(120px,15vw,195px);max-height:260px;object-fit:contain}
+.lamina figcaption {font:italic .95rem Georgia,serif;color:var(--suave)}
+.fecha-pagina {font-size:.67rem;color:var(--suave);border-top:1px solid var(--linea);padding-top:12px;width:100%}
+.hoja-actividad {display:flex;flex-direction:column;gap:1.45rem}
+.hoja-actividad>.encabezado-hoja {border-bottom:1px solid var(--linea);padding-bottom:.85rem}
+#actividad {flex:1;min-width:0;line-height:1.5;overflow-wrap:break-word}
+.pie-pagina {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.cerrar,.siguiente {color:#736b5c;text-decoration:none}
+.cerrar {font:.72rem var(--util)}
+.siguiente {min-width:44px;min-height:44px;display:grid;place-items:center;font:1.1rem var(--serif)}
+.pie-pagina a:is(:hover,:focus-visible) {color:var(--vino);text-decoration:underline}
+@keyframes desplegar {from {opacity:.6;transform:perspective(950px) rotateY(-5deg)}to {opacity:1;transform:none}}
+body[data-vista=dia] .hoja-actividad,body[data-vista=indice] .pliego {animation:desplegar .32s ease-out;transform-origin:left center}
+.guarda,.pagina-suelta {position:absolute;inset:1% 0 0 2%;border-radius:3px 7px 6px 3px;background:linear-gradient(90deg,#c9b797,#f7eedc 11%,#faf3e4 85%,#e6d6b9);border:1px solid #b6a37e}
+.guarda {display:grid;place-items:center}
+.guarda img {width:50%;opacity:.75}
+.pagina-suelta {transform-origin:left center;backface-visibility:hidden;background:linear-gradient(90deg,#c4ae88,#e9dbc3 12%,#f4e9d4)}
+.libro {perspective:1000px}
+.tapa {transform-origin:2% center;backface-visibility:hidden}
+body.abriendo .libro {transform:rotate(0deg) translateY(-4px)}
+body.abriendo .tapa {animation:levantar-tapa .85s cubic-bezier(.42,.04,.22,1) both}
+body.abriendo .pagina-suelta {animation:pasar-hoja .69s .24s ease-in-out both}
+@keyframes levantar-tapa {from{transform:rotateY(0)}to{transform:rotateY(-145deg)}}
+@keyframes pasar-hoja {from{transform:rotateY(0)}to{transform:rotateY(-120deg)}}
+@media(max-width:750px) {
+  .portada {gap:3%;padding-inline:5%}.cabecera {min-height:65px}
+  .libro {width:92%}.invitacion h1 {font-size:clamp(3.4rem,8.5vw,4.3rem)}
+  .pliego {display:block}.hoja {padding:clamp(20px,5vw,35px);background:none}
+  .hoja+.hoja {background:none;border-left:0}
+  .continuidad {padding-top:0}.hoja-actividad>.encabezado-hoja {display:none}
+  .lamina {position:relative;padding-right:90px;padding-bottom:1rem;border-bottom:1px solid var(--linea)}
+  .lamina h1 {margin-bottom:.4rem}.lamina figure {position:absolute;right:14px;top:50%;transform:translateY(-50%);margin:0}
+  .lamina .flor {width:60px;height:75px}.lamina figcaption {display:none}.fecha-pagina {border:0;padding:0}
+}
+@media(max-width:590px) {
+  .cabecera,.pie {width:calc(100% - 34px)}
+  .cabecera {min-height:58px}.marca {font-size:1.08rem;gap:.43rem}.sello {width:29px;height:29px}
+  .ajustes {gap:0}.ajustes button {padding:.4rem .5rem;min-width:44px;justify-content:center}
+  .portada {display:flex;flex-direction:column;gap:1.1rem;padding:1.25rem 22px 1.5rem;min-height:auto}
+  .naturaleza {order:-1;width:min(76%,275px);padding:.5rem .4rem 1.2rem}
+  .libro {width:78%;max-height:33svh;min-height:182px;max-width:calc(33svh * .733)}
+  .ficha-suelta {right:3%;bottom:3%}.ficha-suelta i {font-size:.7rem}
+  .edicion {font-size:.42rem}.letra {font-size:clamp(.97rem,4.5vw,1.3rem)}.adorno {font-size:.85rem}
+  .invitacion {width:100%;max-width:385px;text-align:center}.rotulo {font-size:.63rem}
+  .invitacion h1 {font-size:clamp(2.5rem,9.8vw,3.7rem);margin-bottom:.62rem;line-height:1.04}
+  .dedicatoria {margin:0 auto 1rem;line-height:1.4;font-size:1.03rem;max-width:21rem}
+  .pie {min-height:58px;font-size:.93rem}.rotulo {letter-spacing:.12em}
+  .interior {padding:.4rem 14px 1.8rem}.barra-libro {margin:0}.hoja h1 {font-size:2rem}
+  .hoja-actividad {gap:.8rem}.encabezado-hoja {font-size:.6rem}
+}

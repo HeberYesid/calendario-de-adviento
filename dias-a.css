@@ -1,0 +1,436 @@
+.acta {
+  --acta-ink: #253c33;
+  --acta-wine: #79364c;
+  --acta-paper: #fff6e3;
+  --acta-line: #af9b745e;
+  display: grid;
+  align-content: center;
+  gap: 0.85rem;
+  min-width: 0;
+  color: var(--acta-ink);
+}
+
+.acta p, .acta figure, .acta blockquote { margin: 0; }
+.acta [hidden] { display: none !important; }
+.acta button { justify-self: start; }
+.acta-status:empty { display: none; }
+.acta-status { min-height: 1.3em; }
+.acta-centered { text-align: center; }
+.acta-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem; }
+.acta :focus-visible { outline: 3px solid var(--acta-wine); outline-offset: 3px; }
+
+.acta-letter {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.1rem, 5vw, 2rem);
+  border: 1px solid var(--acta-line);
+  background: #fff6e5;
+  box-shadow: 2px 5px 15px #47392414;
+}
+
+.acta-letter-flower {
+  justify-self: end;
+  margin-top: -3.2rem;
+  width: 5.5rem;
+  pointer-events: none;
+}
+
+.acta-letter-flower .flor,
+.acta-poem .flor { width: 100%; height: auto; display: block; }
+
+.acta-script {
+  color: var(--acta-wine);
+  font-family: "Baskervville", Georgia, serif;
+  font-size: 1.55rem;
+  font-style: italic;
+  line-height: 1.15;
+}
+.acta-signature { font-size: 1.3rem; }
+
+.acta-photo-frame {
+  display: grid;
+  gap: 0.8rem;
+  padding: clamp(0.45rem, 2vw, 0.85rem);
+  background: #fff9ec;
+  border: 1px solid var(--acta-line);
+  box-shadow: 2px 6px 16px #47392421;
+}
+.acta-portrait-frame { position: relative; }
+.acta-portrait-frame img {
+  display: block;
+  width: 100%;
+  max-height: 23rem;
+  object-fit: contain;
+  background: #2a332f;
+}
+.acta-portrait-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.acta-portrait-frame canvas:active { cursor: grabbing; }
+.acta-photo-frame figcaption { color: var(--acta-wine); padding: 0.1rem 0.4rem; }
+
+.acta-disc-area {
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: repeating-linear-gradient(135deg, #a2783829 0 1px, transparent 1px 5px), #e9d9b8;
+  border: 1px solid var(--acta-line);
+}
+.acta button.acta-disc {
+  justify-self:center;
+  padding:0;
+  border:0;
+  display: grid;
+  place-items: center;
+  width: min(100%, 15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #24372f 0 2px, #19251f 3px 5px);
+  color: #fff8e9;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 0.4rem 1rem #29221655;
+}
+.acta-disc > span {
+  display: grid;
+  align-content: center;
+  border-radius: 50%;
+  width: 45%;
+  aspect-ratio: 1;
+  font-family: "Baskervville", Georgia, serif;
+  font-size: clamp(0.85rem, 4vw, 1.35rem);
+  line-height: 1.04;
+  background: var(--acta-wine);
+  border: 2px solid #cc9979;
+}
+.acta-disc:hover > span { background: #8c4258; }
+.acta-disc[aria-pressed="true"] > span { animation: acta-girar 8s linear infinite; }
+@keyframes acta-girar { to { transform:rotate(360deg); } }
+.acta-player { display:block;width:100%; }
+.acta-disc-hint {font-size:.85rem;color:var(--suave)}
+.acta-letra {border-top:1px solid var(--linea);padding-top:.8rem}
+.acta-letra h3 {margin:0 0 .4rem;font:italic 1.24rem var(--serif);color:var(--acta-wine)}
+.acta-versos-disco {position:relative;max-height:10.5rem;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9aa8d transparent}
+.acta-versos-disco p {padding:.25rem .6rem;border-left:2px solid transparent;color:var(--suave);line-height:1.4}
+.acta-versos-disco p[aria-current=true] {color:var(--acta-wine);border-left-color:currentColor;background:#f4e7d4;font-weight:600}
+
+.acta-clues { margin: 0; padding-inline-start: 1.55rem; }
+.acta-clues li + li { margin-top: 0.25rem; }
+.acta-clues button {
+  min-height: 2.75rem;
+  text-align: left;
+  padding: 0.3rem 0.65rem;
+  color: var(--acta-ink);
+  background: #fff8ea;
+  border: 1px solid var(--acta-line);
+}
+.acta-clues button[aria-pressed="true"] { background: var(--acta-ink); color: #fff8ea; }
+.acta-crossword {
+  display: grid;
+  grid-template: repeat(11, minmax(0, 1fr)) / repeat(11, minmax(0, 1fr));
+  width: min(100%, 19rem);
+  aspect-ratio: 1;
+  gap: 1px;
+  justify-self: center;
+}
+.acta-cell { display: block; min-width: 0; position: relative; }
+.acta-cell span {
+  z-index:2;
+  position: absolute;
+  left: 0.15rem;
+  top: 0.05rem;
+  font: 0.57rem/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+.acta-cell input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #8f826b;
+  border-radius: 0;
+  background: #fff9ec;
+  color: var(--acta-ink);
+  font: 600 clamp(.85rem,3.8vw,1.1rem)/1 system-ui, sans-serif;
+  text-align: center;
+}
+.acta-cell input.acta-cell-active { background: #f1e1bb; }
+.acta-cell input[aria-invalid="true"] { border: 2px solid #a02e48; color: #8b2141; }
+.acta-cell input:focus-visible { position: relative; z-index: 1; outline-offset: -2px; }
+
+.acta-candles {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.55rem, 4vw, 1.4rem);
+  background: radial-gradient(ellipse at 50% 90%, #59654a, #273a32 70%);
+  padding: 1.5rem 0.4rem 1rem;
+  border: 1px solid var(--acta-line);
+}
+.acta button.acta-candle {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0;
+  min-height: 10rem;
+  padding: 0.5rem;
+  background: none;
+  border: 1px solid transparent;
+  color: #fff9e7;
+}
+.acta button.acta-candle:hover { border-color: #ead6a978; }
+.acta button.acta-candle:focus-visible { outline-color: #fff2c7; }
+.acta-flame {
+  width: 1.15rem;
+  height: 1.6rem;
+  opacity: 0;
+  border-radius: 75% 45% 60% 50%;
+  transform: rotate(9deg);
+  background: radial-gradient(ellipse at 55% 70%, #fff6ba 18%, #ffbf5b 56%, #b4612d 85%);
+  box-shadow: 0 0 1.8rem 0.5rem #ffb55074;
+}
+.acta-candle[aria-pressed="true"] .acta-flame {
+  opacity: 1;
+  animation: acta-flicker 1.55s ease-in-out infinite alternate;
+}
+.acta-wick { height: 0.45rem; width: 0.12rem; background: #3f2c24; }
+.acta-wax {
+  height: 4rem;
+  width: 2.45rem;
+  border-radius: 50% 50% 0.3rem 0.3rem / 0.35rem 0.35rem 0.3rem 0.3rem;
+  background: linear-gradient(90deg, #bfa077, #ffefd1 34%, #ddc197 92%);
+}
+.acta-candle:nth-child(2) .acta-wax { height: 5.15rem; }
+.acta-candle-caption { margin-top: 0.9rem; font-size: 0.8rem; }
+.acta blockquote { border-inline-start: 2px solid var(--acta-wine); color: var(--acta-wine); padding: 0.5rem 0.9rem; }
+@keyframes acta-flicker { to { transform: rotate(-6deg) scale(0.92, 1.07); } }
+
+.acta-counter, .acta-score { font-variant-numeric: tabular-nums; }
+.acta-drawing-frame {
+  position: relative;
+  background: var(--acta-paper);
+  border: 1px solid var(--acta-line);
+}
+.acta-drawing-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.acta-drawing-blind canvas { touch-action: none; cursor: crosshair; }
+.acta-drawing-blind::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #a7866190 0 1px, transparent 1.6px), var(--acta-paper);
+  pointer-events: none;
+}
+
+.acta-recipe {
+  border: 1px solid var(--acta-line);
+  padding: clamp(0.9rem, 4vw, 1.55rem);
+  background: #fff7e6;
+}
+.acta-recipe-intro { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; }
+.acta-eyebrow { color: var(--acta-wine); font-size: 0.8rem; }
+.acta-recipe h3, .acta-story h3 { margin: 0; font-family: "Baskervville", Georgia, serif; font-size: 1.45rem; }
+.acta-recipe h4 { margin: 0.9rem 0 0.2rem; color: var(--acta-wine); }
+.acta-recipe ul, .acta-recipe ol { margin: 0; padding-inline-start: 1.2rem; }
+.acta-recipe li + li { margin-top: 0.22rem; }
+.acta-arepa {
+  flex: 0 0 4.8rem;
+  position: relative;
+  height: 3rem;
+  border-radius: 50%;
+  background: #a96e3d;
+  border: 1px solid #8d592e;
+  transform: rotate(-11deg);
+  box-shadow: 0 0.3rem 0 #e9ce9c;
+}
+.acta-arepa span {
+  display: block;
+  height: 85%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #a6754f 0 1px, transparent 1.4px) 0 0 / 0.65rem 0.6rem, radial-gradient(ellipse, #eac17c, #ce9150);
+}
+.acta-arepa::after {
+  position: absolute;
+  content: "";
+  inset: 64% 4% auto;
+  height: 0.37rem;
+  border-radius: 55%;
+  background: repeating-linear-gradient(113deg, #efd182 0 0.5rem, #ad693d 0.5rem 0.62rem);
+}
+
+.acta-story-form, .acta-story-form label { display: grid; gap: 0.4rem; }
+.acta-story-form { gap: 0.85rem; }
+.acta-story-form input { min-width: 0; width: 100%; }
+.acta-story { margin-top: 0.35rem; }
+.acta-story p { overflow-wrap: anywhere; }
+
+.acta-voice { justify-items: center; text-align: center; }
+.acta-voice audio { width: 100%; }
+.acta-soundwave { display: flex; gap: 0.3rem; align-items: center; height: 4rem; }
+.acta-soundwave i { width: 0.18rem; height: var(--bar-height); background: var(--acta-wine); border-radius: 100px; opacity: 0.65; }
+
+.acta-room {
+  position: relative;
+  height: clamp(12rem, 51vw, 16rem);
+  border: 1px solid #755e42;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 33% 30%, #eccc91 1%, #d5b581 35%, #9e7b55 93%);
+}
+.acta-room-window {
+  position: absolute;
+  left: 12%;
+  top: 11%;
+  width: 35%;
+  height: 39%;
+  border: 0.3rem solid #78563c;
+  box-shadow: 0 0 0 0.2rem #bf9868;
+  background:
+    linear-gradient(90deg, transparent 49%, #977b55 50% 52%, transparent 53%),
+    linear-gradient(transparent 51%, #977b55 52% 55%, transparent 56%),
+    radial-gradient(circle at 68% 29%, #fff3d1 0 7%, transparent 8%),
+    linear-gradient(#2b4050, #696c71);
+}
+.acta-room-desk {
+  position: absolute;
+  inset: 66% 5% 8%;
+  background: repeating-linear-gradient(3deg, transparent 0 7px, #2c1a1029 8px 9px), #68472f;
+  border-top: 0.65rem solid #855d37;
+  box-shadow: 0 0.9rem 0 #6b5142;
+}
+.acta-room-lamp {
+  position: absolute;
+  right: 13%;
+  top: 23%;
+  width: 18%;
+  height: 43%;
+  background: linear-gradient(90deg, transparent 47%, #5d4c3c 48% 54%, transparent 55%);
+}
+.acta-room-lamp::before {
+  display: block;
+  content: "";
+  width: 100%;
+  height: 47%;
+  background: linear-gradient(100deg, #977148, #f1cf8d, #b68751);
+  clip-path: polygon(22% 0, 80% 0, 100% 100%, 0 100%);
+}
+.acta button.acta-desk-note, .acta button.acta-book {
+  position: absolute;
+  min-width: 3.5rem;
+  min-height: 2.8rem;
+  padding: 0.4rem;
+  border-radius: 0.12rem;
+  font-size: 0.9rem;
+}
+.acta button.acta-desk-note {
+  top: 57%;
+  left: 20%;
+  transform: rotate(-7deg);
+  background: #fff1ce;
+  color: #693a3b;
+}
+.acta button.acta-book {
+  top: 56%;
+  left: 48%;
+  transform: rotate(8deg);
+  background: #294239;
+  border: 2px double #e4c18b;
+  color: #fff4db;
+}
+.acta button.acta-book:disabled { opacity: 0.75; }
+.acta-room-paper {
+  justify-self: center;
+  padding: 0.75rem 1.2rem;
+  background: #fff4d5;
+  border: 1px solid var(--acta-line);
+  box-shadow: 2px 4px 8px #40301b22;
+  color: var(--acta-wine);
+  font: italic clamp(1.4rem, 6vw, 2rem)/1.15 "Baskervville", Georgia, serif;
+  animation: acta-paper-fall 360ms ease-out both;
+}
+@keyframes acta-paper-fall {
+  from { opacity: 0; transform: translateY(-1.5rem) rotate(-7deg); }
+  to { opacity: 1; transform: rotate(2deg); }
+}
+
+.acta-score { display: flex; justify-content: space-between; gap: 1rem; }
+.acta-sky {
+  box-sizing: border-box;
+  height: clamp(12.5rem, 56vw, 17rem);
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+  background:
+    radial-gradient(circle at 10% 18%, #f1d28caa 0 1px, transparent 1.4px),
+    radial-gradient(circle at 33% 34%, #f1d28caa 0 1px, transparent 1.4px),
+    radial-gradient(circle at 65% 11%, #f1d28caa 0 1px, transparent 1.4px),
+    radial-gradient(circle at 85% 41%, #f1d28caa 0 1px, transparent 1.4px),
+    linear-gradient(#252d46, #40544f);
+  border: 1px solid var(--acta-line);
+}
+.acta-cup {
+  display: block;
+  position: absolute;
+  width: 15%;
+  height: 1.8rem;
+  bottom: 0.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #9d765c;
+  border-radius: 0.2rem 0.2rem 1.2rem 1.2rem;
+  background: linear-gradient(90deg, #d0b195, #ffeedc 36%, #ebcdb1 95%);
+}
+.acta-cup::after {
+  position: absolute;
+  width: 0.58rem;
+  height: 0.75rem;
+  left: 100%;
+  top: 0.18rem;
+  content: "";
+  border-radius: 0 0.65rem 0.65rem 0;
+  border: 2px solid #e5c6aa;
+  border-left-width: 0;
+}
+.acta-falling {
+  display: grid;
+  align-items: center;
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  text-align: center;
+  transform: translateX(-50%);
+  color: #ffdc81;
+  font: 1.45rem/1 system-ui, sans-serif;
+  pointer-events: none;
+}
+.acta-bonus {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 2px solid #ffdc81;
+  border-radius: 50%;
+  background: #84425e;
+}
+.acta-bonus img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+.acta-poem {
+  background: #fff7e7;
+  justify-items: start;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+.acta-verses { grid-column: 1 / -1; }
+.acta-verses p + p { margin-top: 0.42rem; }
+.acta-verses span { transition: color 220ms; }
+.acta-highlight .acta-verses span { color: var(--acta-wine); font-weight: 700; text-decoration: underline; }
+.acta button:has(.flor) { background: transparent; border: 1px solid var(--acta-line); color: var(--acta-wine); }
+.acta-poem button { grid-column: 2; width: 5.8rem; min-height: 2.8rem; padding: 0.25rem; }
+.acta-acrostic { grid-row: 2; grid-column: 1; align-self: center; font: italic 1.5rem/1.2 "Baskervville", Georgia, serif; color: var(--acta-wine); }
