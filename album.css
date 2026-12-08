@@ -29,6 +29,7 @@ main:focus {outline:0}
 .marca {display:flex;align-items:center;gap:.7rem;text-decoration:none;font-style:italic;font-size:1.35rem}
 .sello {display:grid;place-items:center;border:1px solid #aaa082;border-radius:50%;width:34px;height:34px;color:#5d6650;font-size:1.5rem;line-height:1}
 .ajustes {display:flex;align-items:center}
+#volumen {width:clamp(4rem,10vw,6.5rem);height:44px;margin:0;accent-color:var(--pino);cursor:pointer}
 .ajustes button {width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;padding:0;color:#716d60}
 .ajustes button:hover,.ajustes button:focus-visible {color:var(--pino);background:#e9e4d5}
 .ajustes svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}

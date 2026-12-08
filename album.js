@@ -7,8 +7,8 @@ const capitulos = [
 ];
 const titulos = [
   'La carta de bienvenida', 'La foto bajo las luces', 'El disco dedicado', 'El crucigrama de nosotros',
-  'El deseo de las velitas', 'Tu retrato a ciegas', 'La arepa rellena', 'El cuento absurdo',
-  'Una nota de voz', 'El secreto en la habitación', 'El juego de las estrellas', 'El poema GABRIELA',
+  'El secreto en la habitación', 'Tu retrato a ciegas', 'El deseo de las velitas', 'El cuento absurdo',
+  'Una nota de voz', 'La arepa rellena', 'El juego de las estrellas', 'El poema GABRIELA',
   'Un reto para mí', 'El cielo de Parque Playa', 'Piedra, papel o tijera', 'La cápsula del tiempo',
   'El corazón de papel', 'El museo de nosotros', 'La pausa de lluvia', 'El mirador de Cristo Rey',
   'El cupón para cuando nos veamos', 'El perfume de Gabriela', 'El dueto de piano', 'El ramo y mi carta'
@@ -29,7 +29,18 @@ function lecturas() {
 const leidos = new Set(lecturas());
 let sonido = leer('sonido') === 'si';
 const musica = $('musica');
-musica.volume = 0.55;
+const controlVolumen = $('volumen');
+const valorGuardado = Number(leer('volumen'));
+let nivel = valorGuardado > 0 && valorGuardado <= 100 ? valorGuardado : 55;
+function volumenPrincipal() { return sonido ? nivel / 100 : 0; }
+function aplicarVolumen() {
+  const valor=volumenPrincipal();
+  controlVolumen.value=sonido ? nivel : 0;
+  controlVolumen.setAttribute('aria-valuetext',controlVolumen.value+' %');
+  musica.volume=valor;
+  for(const medio of principal.querySelectorAll('audio,video')) medio.volume=valor;
+  window.dispatchEvent(new Event('calendario:volumen'));
+}
 let prioridadActividad = false;
 let aperturaPendiente;
 let diaActual, vistaActual, limpiarActividad, temporizador, avisoTimer;
@@ -64,6 +75,7 @@ function cambiarSonido(valor) {
   sonido = valor;
   guardar('sonido',valor ? 'si' : 'no');
   aplicarAjustes();
+  aplicarVolumen();
   window.dispatchEvent(new Event('calendario:sonido'));
   sincronizarMusica();
 }
@@ -72,7 +84,7 @@ function flor(nombre) {
   if (!especie) return '';
   return '<img class="flor" src="assets/laminas/' + especie[2] + '.png" alt="">';
 }
-const contexto = {flor, sonido: () => sonido, activarSonido: () => cambiarSonido(true), ocuparAudio, notificar};
+const contexto = {flor, sonido: () => sonido, volumenPrincipal, activarSonido: () => cambiarSonido(true), ocuparAudio, notificar};
 function portada() {
   return `<section class="portada">
     <div class="invitacion">
@@ -197,6 +209,18 @@ function revisarFecha() {
   temporizador = setTimeout(revisarFecha,Math.max(25,medianoche-ahora+10));
 }
 $('sonido').addEventListener('click',()=>cambiarSonido(!sonido));
+controlVolumen.addEventListener('input',()=>{
+  const seleccionado=Number(controlVolumen.value);
+  if (seleccionado>0) {
+    nivel=seleccionado;
+    guardar('volumen',String(nivel));
+  }
+  if (sonido !== (seleccionado>0)) cambiarSonido(seleccionado>0);
+  else aplicarVolumen();
+});
+principal.addEventListener('loadedmetadata',e=>{
+  if(e.target.matches('audio,video')) e.target.volume=volumenPrincipal();
+},true);
 principal.addEventListener('click',e=>{
   const abrir=e.target.closest('a[href="#indice"]');
   if (!abrir || vistaActual!=='portada' || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -221,5 +245,6 @@ window.addEventListener('storage',e=>{
   }
 });
 aplicarAjustes();
+aplicarVolumen();
 mostrar();
 revisarFecha();

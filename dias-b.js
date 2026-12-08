@@ -257,7 +257,7 @@
     return audio;
   }
 
-  function lluvia(host, { sonido, activarSonido, ocuparAudio, notificar }) {
+  function lluvia(host, { sonido, volumenPrincipal, activarSonido, ocuparAudio, notificar }) {
     host.innerHTML = `
       <div class="b-ventana" aria-hidden="true"></div>
       <div class="b-acciones"><button aria-pressed="false">Activar lluvia</button><button hidden>Escuchar lluvia</button></div>
@@ -280,7 +280,7 @@
       const nivel = Number(intensidad.value);
       ventana.style.setProperty('--duracion-lluvia', `${1.25 - nivel * 0.075}s`);
       ventana.style.setProperty('--densidad-lluvia', (0.25 + nivel * 0.049).toFixed(2));
-      if (volumen) volumen.gain.setTargetAtTime(sonido() && activa ? nivel * 0.024 : 0, audio.currentTime, 0.18);
+      if (volumen) volumen.gain.setTargetAtTime(activa ? volumenPrincipal() * nivel * 0.024 : 0, audio.currentTime, 0.18);
     }
     function iniciarSonido() {
       audio = abrirAudio();
@@ -321,7 +321,9 @@
     };
     sincronizarSonido();
     window.addEventListener('calendario:sonido', sincronizarSonido);
+    window.addEventListener('calendario:volumen', cambiarIntensidad);
     return () => {
+      window.removeEventListener('calendario:volumen', cambiarIntensidad);
       window.removeEventListener('calendario:sonido', sincronizarSonido);
       if (audio) audio.close();
     };
@@ -423,7 +425,7 @@
     actualizarFrasco();
   }
 
-  function piano(host, { sonido, activarSonido, ocuparAudio, notificar }) {
+  function piano(host, { sonido, volumenPrincipal, activarSonido, ocuparAudio, notificar }) {
     const teclas = ['Do', 'Sol', 'La', 'Si', 'Do agudo', 'Re agudo', 'Mi agudo', 'Fa agudo'];
     const atajos = 'asdfghjk';
     const notas = [60, 67, 69, 71, 72, 74, 76, 77];
@@ -452,6 +454,7 @@
       if (audio) {
         ocuparAudio(true);
         salidas = audio.createGain();
+        salidas.gain.value = volumenPrincipal();
         salidas.connect(audio.destination);
       }
       return audio;
@@ -476,7 +479,6 @@
     function pulsar(indice) {
       if (reproduciendo) return;
       if (sonido() && salida()) {
-        salidas.gain.value = 1;
         nota(notas[indice], audio.currentTime, 0.18);
       }
       if (indice === melodia[siguiente]) {
@@ -531,8 +533,13 @@
       actualizarPiano();
     }
     actualizarPiano();
+    function ajustarVolumen() {
+      if (audio && salidas) salidas.gain.setTargetAtTime(volumenPrincipal(),audio.currentTime,0.025);
+    }
+    window.addEventListener('calendario:volumen', ajustarVolumen);
     window.addEventListener('calendario:sonido', sincronizarSonido);
     return () => {
+      window.removeEventListener('calendario:volumen', ajustarVolumen);
       window.removeEventListener('calendario:sonido', sincronizarSonido);
       parar();
     };

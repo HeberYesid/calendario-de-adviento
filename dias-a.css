@@ -167,13 +167,28 @@
 .acta-cell input:focus-visible { position: relative; z-index: 1; outline-offset: -2px; }
 
 .acta-candles {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   display: flex;
   justify-content: center;
   gap: clamp(0.55rem, 4vw, 1.4rem);
-  background: radial-gradient(ellipse at 50% 90%, #59654a, #273a32 70%);
+  background:linear-gradient(0deg,#594538 0 12%,#715643 12.5%,transparent 13%),radial-gradient(ellipse at 50% 90%, #455847, #182e32 75%);
   padding: 1.5rem 0.4rem 1rem;
   border: 1px solid var(--acta-line);
 }
+.acta-candles::before {
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 13% 28%,#ead8a7 0 1px,transparent 2px),radial-gradient(circle at 39% 18%,#b8c3b3 0 1px,transparent 2px),radial-gradient(circle at 81% 35%,#f1d79a 0 1px,transparent 2px),radial-gradient(circle at 90% 12%,#c2c9b4 0 1px,transparent 2px);
+  animation:acta-titilar 3s ease-in-out infinite alternate;
+}
+.acta-candles::after {
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 61%,#f3be6a88,transparent 65%);transition:opacity .8s ease;
+}
+.acta-candles:has([aria-pressed="true"])::after {opacity:.55}
+.acta-candles:has(.acta-candle:first-child[aria-pressed="true"] + [aria-pressed="true"])::after {opacity:1}
+@keyframes acta-titilar {from{opacity:.4}to{opacity:1}}
 .acta button.acta-candle {
   display: grid;
   justify-items: center;
@@ -195,6 +210,8 @@
   transform: rotate(9deg);
   background: radial-gradient(ellipse at 55% 70%, #fff6ba 18%, #ffbf5b 56%, #b4612d 85%);
   box-shadow: 0 0 1.8rem 0.5rem #ffb55074;
+  transform-origin:50% 100%;
+  transition:opacity .3s;
 }
 .acta-candle[aria-pressed="true"] .acta-flame {
   opacity: 1;
@@ -208,7 +225,8 @@
   background: linear-gradient(90deg, #bfa077, #ffefd1 34%, #ddc197 92%);
 }
 .acta-candle:nth-child(2) .acta-wax { height: 5.15rem; }
-.acta-candle-caption { margin-top: 0.9rem; font-size: 0.8rem; }
+.acta-candles + [role="status"] blockquote:not([hidden]) {animation:acta-deseo .65s ease-out both}
+@keyframes acta-deseo {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .acta blockquote { border-inline-start: 2px solid var(--acta-wine); color: var(--acta-wine); padding: 0.5rem 0.9rem; }
 @keyframes acta-flicker { to { transform: rotate(-6deg) scale(0.92, 1.07); } }
 
@@ -258,6 +276,16 @@
   height: 85%;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, #a6754f 0 1px, transparent 1.4px) 0 0 / 0.65rem 0.6rem, radial-gradient(ellipse, #eac17c, #ce9150);
+}
+.acta-arepa::before {
+  content:"";position:absolute;left:25%;bottom:105%;width:45%;height:60%;opacity:0;
+  border-left:2px solid #ad9876;border-right:2px solid #ad9876;border-radius:40%;
+  animation:acta-vapor 2.8s ease-out infinite;
+}
+@keyframes acta-vapor {
+  0%{transform:translateY(4px) scale(.7);opacity:0}
+  35%{opacity:.6}
+  100%{transform:translate(5px,-14px) scale(1.15);opacity:0}
 }
 .acta-arepa::after {
   position: absolute;

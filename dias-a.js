@@ -4,12 +4,12 @@
     2: photo,
     3: record,
     4: crossword,
-    5: candles,
+    5: room,
     6: portrait,
-    7: recipe,
+    7: candles,
     8: story,
     9: voice,
-    10: room,
+    10: recipe,
     11: stars,
     12: poem,
   };
@@ -324,17 +324,15 @@
   }
 
   function candles(page) {
-    page.innerHTML = '<p class="acta-centered">7 de diciembre de 2027</p><div class="acta-candles">' +
+    page.innerHTML = '<p class="acta-centered">Haz clic en las velitas para encenderlas.</p><div class="acta-candles">' +
       [1, 2].map((number) => '<button type="button" class="acta-candle" aria-label="Velita ' + number + '" aria-pressed="false">' +
-        '<span class="acta-flame" aria-hidden="true"></span><span class="acta-wick"></span><span class="acta-wax"></span>' +
-        '<span class="acta-candle-caption">Encender velita ' + number + '</span></button>').join('') +
-      '</div><div role="status"><blockquote hidden>Cara mia, ojalá el próximo 7 de diciembre podamos prender las velitas juntos. Ese es mi deseo.</blockquote></div>';
+        '<span class="acta-flame" aria-hidden="true"></span><span class="acta-wick"></span><span class="acta-wax"></span></button>').join('') +
+      '</div><div role="status"><blockquote hidden>Cara mia, ojalá el próximo 7 de diciembre podamos prender las velitas juntos. Ese es mi deseo.<br><small>7 de diciembre de 2027</small></blockquote></div>';
     const buttons = [...page.querySelectorAll('button')];
-    for (const [index, button] of buttons.entries()) {
+    for (const button of buttons) {
       button.addEventListener('click', () => {
         const lit = button.getAttribute('aria-pressed') === 'true';
         button.setAttribute('aria-pressed', !lit);
-        button.querySelector('.acta-candle-caption').textContent = (lit ? 'Encender' : 'Apagar') + ' velita ' + (index + 1);
         page.querySelector('blockquote').hidden = !buttons.every((candle) => candle.getAttribute('aria-pressed') === 'true');
       });
     }
