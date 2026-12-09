@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 350" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Iron Man con su hija Morgan</title>
+  <desc id="descripcion">Al atardecer junto al lago, Morgan toma la mano de su papá. De su cabeza sale una nube de pensamiento que dice: Te quiero 3 millones.</desc>
+  <defs>
+    <linearGradient id="cielo" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#769899"/><stop offset=".65" stop-color="#e9c49e"/><stop offset="1" stop-color="#f9d7a8"/></linearGradient>
+    <linearGradient id="rojo" x2=".82" y2="1"><stop stop-color="#e59b71"/><stop offset=".24" stop-color="#b95140"/><stop offset=".74" stop-color="#843e3e"/><stop offset="1" stop-color="#56323a"/></linearGradient>
+    <linearGradient id="oro" x2="1" y2=".65"><stop stop-color="#fae9a9"/><stop offset=".52" stop-color="#d9a354"/><stop offset="1" stop-color="#ad6e3d"/></linearGradient>
+    <linearGradient id="vestido" x2=".7" y2="1"><stop stop-color="#8baaa1"/><stop offset="1" stop-color="#4e726b"/></linearGradient>
+    <pattern id="papel" width="8" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".55" fill="#fff" opacity=".3"/><circle cx="6" cy="6" r=".5" fill="#4d4841" opacity=".25"/></pattern>
+  </defs>
+  <rect width="440" height="350" fill="url(#cielo)"/>
+  <circle cx="69" cy="135" r="42" fill="#ffe1aa" opacity=".75"/>
+  <path d="M0 196q55-18 87-38t71 9q44 9 85-16t85-15q38 5 112-40v102H0" fill="#788c80"/>
+  <path d="M0 200q32 0 76-19t82 1q55 11 103-6t97-14q45-4 82-24v65H0" fill="#526e65"/>
+  <path d="M0 196h440v113H0" fill="#94aaa0"/><g stroke="#f7d7aa" opacity=".7" stroke-linecap="round"><path d="M0 207h53m13 0h29m256 3h62M13 217h65m-33 8h58m224-1h63m-365 7h40m286 3h65"/></g>
+  <path d="M0 271q68-22 139-10t135-4q83-14 166-7v100H0" fill="#657456"/><path d="M0 297q105-31 207-12t233-13v78H0" fill="#516048"/>
+  <ellipse cx="218" cy="318" rx="111" ry="10" fill="#39493e" opacity=".55"/>
+  <!-- Tony se arrodilla para mirar a su hija a los ojos. -->
+  <g stroke="#503c36" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m143 234 29 4 8 25-18 32-28 10-27-3 3-16 20-18z" fill="url(#rojo)"/>
+    <path d="m152 244 19 4 1 16-17 22-16 4 6-26z" fill="url(#oro)"/>
+    <path d="m139 287 15 11-7 13-57 2q-7-7 4-12l22-8z" fill="#8c4140"/>
+    <path d="m167 231 41 13 13 24-17 17-26-16-27-14z" fill="url(#rojo)"/>
+    <path d="m210 254 15 10-13 38-18 9-5-10 5-35z" fill="url(#oro)"/>
+    <path d="m193 294 19-3 1 9 18 8q6 8-3 10h-39l-4-8z" fill="url(#rojo)"/>
+    <path d="m145 147 29 2 27 16 2 35-19 46-36 3-22-29-6-47z" fill="url(#rojo)"/>
+    <path d="m132 174 17-16 23 7 18 21-13 16-33-6z" fill="#c3654c"/>
+    <path d="m147 202 31 6-3 11-27-4zm1 17 24 5-5 11-19-5z" fill="#94503f"/>
+    <path d="m149 173 22 4-9 18z" fill="#eff9e7" stroke="#68a8ae" stroke-width="4"/>
+    <path d="m128 160-14 9-7 23 15 8 17-13 5-18z" fill="url(#rojo)"/>
+    <path d="m112 190 11 7-3 23-10 8-8-10z" fill="url(#oro)"/>
+    <path d="m105 216 16 2 7 25-12 12-11-8-5-21z" fill="url(#rojo)"/>
+    <path d="m144 144 10 17 16 5 11-13-4-14z" fill="#643d36"/>
+    <g transform="rotate(12 168 125)">
+      <path d="m142 105 12-15 24-3 19 12 5 19-5 28-15 14-25-4-15-15-5-21z" fill="url(#rojo)"/>
+      <path d="m148 106 10-9 2 15 22 1 5-13 8 8 2 21-6 17-13 10-14-4-13-15z" fill="url(#oro)"/>
+      <path d="m151 125 18 2 3 6-17-3zm28 3 14-4-2 6-11 4z" fill="#d5ffff" stroke="#555b57" stroke-width="1.5"/>
+      <path d="m165 146 10-3 10 1m-9-10-1 5" fill="none"/>
+    </g>
+    <!-- Brazo extendido, palma hacia arriba. -->
+    <path d="M186 164q13-8 23 2l6 18-13 11-20-13z" fill="url(#rojo)"/>
+    <path d="m202 188 12-6 11 20-4 12-13-2-9-13z" fill="url(#oro)"/>
+    <path d="m215 201 14 1 13 5 9-2 6 8-9 8-22-1-15-9z" fill="url(#rojo)"/>
+    <!-- Morgan, de perfil, con coleta y peto verde. -->
+    <path d="m262 267 14 1-3 34-4 8-10-2 3-13zm26 0 11 1 6 31-2 12-10-2-3-14z" fill="#be8f73"/>
+    <path d="m258 301 15 2 1 11q-12 6-29 0-2-5 8-8zm34 0 13-1 7 9q4 7-8 8l-15-4z" fill="#945640"/>
+    <path d="M268 194q13-9 24 1l13 22-9 9-3-4 6 47q-22 10-45-1l8-48-11 1-6-9 13-9z" fill="#eee1bd"/>
+    <path d="m269 195 5 1-1 18 13 1-1-20 6 2 4 36 7 37q-25 9-50-1l10-39z" fill="url(#vestido)"/>
+    <path d="m270 222 15 1-1 10q-8 6-16-1z" fill="#87a398"/>
+    <path d="m252 209 5 8-5 4-11-4-5-5q-2-4 3-4l8 3z" fill="#e2b48e"/>
+    <path d="m293 216 9-4 7 18-3 12q-3 5-7 1l2-12z" fill="#dbae86"/>
+    <path d="m273 183 13-1-1 14q-5 8-13 2z" fill="#d5a47e"/>
+    <path d="M264 154q12-13 26-6 18 11 7 31l-12 11-15 1-10-6-1-6-5-3 6-7z" fill="#e8bd96"/>
+    <path d="M260 163q-2-17 11-22 21-9 31 8 6 13-2 27l-9 10 2-14q4-8-2-8l-4 4-1-13q-11 11-26 8z" fill="#704737"/>
+    <path d="M298 153q18-9 22 5 2 9-1 18-1 13 5 19-16-2-18-13-2-8 0-16 0-4-6-3z" fill="#704737"/>
+    <path d="m299 153 5 10" stroke="#ad6061" stroke-width="4"/>
+    <path d="m261 170 5-1m-5 12q4 3 8-1" fill="none" stroke-width="1.7"/>
+  </g>
+  <rect width="440" height="350" fill="url(#papel)" pointer-events="none"/>
+  <g fill="#fff7e4" stroke="#7b6655" stroke-width="2">
+    <ellipse cx="294" cy="128" rx="4" ry="3"/><ellipse cx="304" cy="116" rx="8" ry="5"/>
+    <path d="M254 94q-24-3-22-23-11-18 8-31 4-19 28-17 15-16 37-7 22-12 43 0 25-4 34 15 25 6 18 27 12 17-7 30-6 17-30 14-21 11-43 2-23 10-42-1-16 2-24-9z"/>
+  </g>
+  <g text-anchor="middle" fill="#5d3b37" font-family="Georgia,serif" font-style="italic">
+    <text x="316" y="54" font-size="22">Te quiero</text><text x="316" y="82" font-size="27">3 millones</text>
+  </g>
+</svg>

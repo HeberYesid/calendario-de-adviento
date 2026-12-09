@@ -6,18 +6,27 @@ const capitulos = [
   ['Peonía', 'Paeonia', 'peonia'], ['Rosa', 'Rosa', 'rosa']
 ];
 const titulos = [
-  'La carta de bienvenida', 'La foto bajo las luces', 'El disco dedicado', 'El crucigrama de nosotros',
-  'El secreto en la habitación', 'Tu retrato a ciegas', 'El deseo de las velitas', 'El cuento absurdo',
-  'Una nota de voz', 'La arepa rellena', 'El juego de las estrellas', 'El poema GABRIELA',
+  'La carta de bienvenida', 'Una foto muy especial', 'Te dedico esta canción', 'El crucigrama de nosotros',
+  'Te quiero 3 millones', 'Un retrato hecho por ti', 'El deseo de las velitas', 'Una postal para nosotros',
+  'Una nota de voz', 'Una cita contigo', 'El juego de las estrellas', 'El poema GABRIELA',
   'Un reto para mí', 'El cielo de Parque Playa', 'Piedra, papel o tijera', 'La cápsula del tiempo',
-  'El corazón de papel', 'El museo de nosotros', 'La pausa de lluvia', 'El mirador de Cristo Rey',
-  'El cupón para cuando nos veamos', 'El perfume de Gabriela', 'El dueto de piano', 'El ramo y mi carta'
+  'El corazón de papel', 'El museo de nosotros', 'Un abrazo a la distancia', 'El mirador de Cristo Rey',
+  'El cupón para cuando nos veamos', 'Tres cosas que adoro de ti', 'El dueto de piano', 'El ramo y mi carta'
 ];
 const romanos = ['I','II','III','IV','V','VI'];
 const dos = n => String(n).padStart(2,'0');
 const $ = id => document.getElementById(id);
 const principal = $('contenido');
-const prefijo = 'herbario-gabriela-2026.';
+// La invitación viaja en el fragmento: el servidor estático no la recibe.
+const invitacion = /^#invitacion=(AKfy[\w-]{40,140})$/.exec(location.hash);
+let buzon = invitacion?.[1] || '';
+try {
+  if (buzon) sessionStorage.setItem('capsula.buzon', buzon);
+  else buzon = sessionStorage.getItem('capsula.buzon') || '';
+} catch { /* La invitación sigue disponible durante esta visita. */ }
+if (invitacion) history.replaceState(null, '', location.pathname + location.search + '#portada');
+const vistaPrevia = location.protocol === 'file:' && new URLSearchParams(location.search).get('vista') === 'previa';
+const prefijo = vistaPrevia ? 'calendario-vista-previa.' : 'herbario-gabriela-2026.';
 function leer(clave) { try { return localStorage.getItem(prefijo + clave); } catch { return null; } }
 function guardar(clave, valor) { try { localStorage.setItem(prefijo + clave, valor); } catch { /* Sesión privada o sin espacio. */ } }
 function lecturas() {
@@ -27,11 +36,11 @@ function lecturas() {
   } catch { return []; }
 }
 const leidos = new Set(lecturas());
-let sonido = leer('sonido') === 'si';
+let sonido = leer('sonido') !== 'no';
 const musica = $('musica');
 const controlVolumen = $('volumen');
 const valorGuardado = Number(leer('volumen'));
-let nivel = valorGuardado > 0 && valorGuardado <= 100 ? valorGuardado : 55;
+let nivel = valorGuardado > 0 && valorGuardado <= 100 ? valorGuardado : 20;
 function volumenPrincipal() { return sonido ? nivel / 100 : 0; }
 function aplicarVolumen() {
   const valor=volumenPrincipal();
@@ -47,6 +56,7 @@ let diaActual, vistaActual, limpiarActividad, temporizador, avisoTimer;
 let indiceY = 0, focoDia = null;
 
 function disponibles(fecha = new Date()) {
+  if (vistaPrevia) return 24;
   if (fecha.getFullYear() > 2026) return 24;
   if (fecha.getFullYear() < 2026 || fecha.getMonth() < 11) return 0;
   return Math.min(24, fecha.getDate());
@@ -84,7 +94,7 @@ function flor(nombre) {
   if (!especie) return '';
   return '<img class="flor" src="assets/laminas/' + especie[2] + '.png" alt="">';
 }
-const contexto = {flor, sonido: () => sonido, volumenPrincipal, activarSonido: () => cambiarSonido(true), ocuparAudio, notificar};
+const contexto = {flor, buzon, sonido: () => sonido, volumenPrincipal, activarSonido: () => cambiarSonido(true), ocuparAudio, notificar};
 function portada() {
   return `<section class="portada">
     <div class="invitacion">
@@ -123,7 +133,7 @@ function capitulo(fila,abiertos) {
 }
 function indice(abiertos) {
   const grupos = capitulos.map((_,i)=>capitulo(i,abiertos));
-  return `<section class="interior"><div class="barra-libro"><a href="#portada">← Portada</a><span>${abiertos} de 24 disponibles</span></div>
+  return `<section class="interior"><div class="barra-libro"><a href="#portada">← Portada</a><span>${vistaPrevia ? 'Vista previa · ' : ''}${abiertos} de 24 disponibles</span></div>
   <div class="pliego indice"><div class="hoja"><p class="rotulo">Calendario de Adviento</p><h1>Índice <em>de días</em></h1>
   ${grupos.slice(0,3).join('')}</div><div class="hoja continuidad">
   ${grupos.slice(3).join('')}</div></div></section>`;

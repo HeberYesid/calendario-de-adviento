@@ -4,12 +4,12 @@
     2: photo,
     3: record,
     4: crossword,
-    5: room,
+    5: familiaStark,
     6: portrait,
     7: candles,
-    8: story,
+    8: postal,
     9: voice,
-    10: recipe,
+    10: invitacion,
     11: stars,
     12: poem,
   };
@@ -37,26 +37,36 @@
       '<button type="button">Revelar la foto</button>';
     const canvas = page.querySelector('canvas');
     const button = page.querySelector('button');
+    page.querySelector('.acta-portrait-frame img').onerror = () => {
+      page.querySelector('.acta-portrait-frame').hidden = true;
+      page.querySelector('p').hidden = true;
+      button.hidden = true;
+    };
     const brush = canvas.getContext('2d');
     canvas.width = 480;
     canvas.height = 360;
     const mist = brush.createLinearGradient(0, 0, 480, 360);
-    mist.addColorStop(0, '#eee9dd');
-    mist.addColorStop(1, '#c4cbc3');
-    brush.fillStyle = mist;
-    brush.fillRect(0, 0, 480, 360);
+    mist.addColorStop(0, 'rgba(239,234,222,.93)');
+    mist.addColorStop(1, 'rgba(207,216,210,.94)');
     const droplets = Array.from({ length: 155 }, (_, i) => ({
       x: (i * 97.3) % 480,
       y: (i * 47.9) % 360,
       radius: 0.7 + (i % 7) * 0.35,
     }));
-    brush.fillStyle = '#687a742b';
-    for (const droplet of droplets) {
-      brush.beginPath();
-      brush.ellipse(droplet.x, droplet.y, droplet.radius, droplet.radius * 1.5, 0, 0, Math.PI * 2);
-      brush.fill();
+    function cubrir() {
+      brush.globalCompositeOperation = 'source-over';
+      brush.clearRect(0, 0, canvas.width, canvas.height);
+      brush.fillStyle = mist;
+      brush.fillRect(0, 0, canvas.width, canvas.height);
+      brush.fillStyle = '#687a742b';
+      for (const droplet of droplets) {
+        brush.beginPath();
+        brush.ellipse(droplet.x, droplet.y, droplet.radius, droplet.radius * 1.5, 0, 0, Math.PI * 2);
+        brush.fill();
+      }
+      brush.globalCompositeOperation = 'destination-out';
     }
-    brush.globalCompositeOperation = 'destination-out';
+    cubrir();
     brush.lineWidth = 78;
     brush.lineCap = 'round';
     let pointer;
@@ -84,14 +94,9 @@
       last = undefined;
     });
     button.addEventListener('click', () => {
-      canvas.hidden = !canvas.hidden;
-      button.textContent = canvas.hidden ? 'Volver a cubrir la foto' : 'Revelar la foto';
-      if (!canvas.hidden) {
-        brush.globalCompositeOperation = 'source-over';
-        brush.fillStyle = mist;
-        brush.fillRect(0, 0, 480, 360);
-        brush.globalCompositeOperation = 'destination-out';
-      }
+      const visible = canvas.classList.toggle('cristal-abierto');
+      button.textContent = visible ? 'Volver a cubrir la foto' : 'Revelar la foto';
+      if (!visible) cubrir();
     });
   }
 
@@ -327,7 +332,7 @@
     page.innerHTML = '<p class="acta-centered">Haz clic en las velitas para encenderlas.</p><div class="acta-candles">' +
       [1, 2].map((number) => '<button type="button" class="acta-candle" aria-label="Velita ' + number + '" aria-pressed="false">' +
         '<span class="acta-flame" aria-hidden="true"></span><span class="acta-wick"></span><span class="acta-wax"></span></button>').join('') +
-      '</div><div role="status"><blockquote hidden>Cara mia, ojalá el próximo 7 de diciembre podamos prender las velitas juntos. Ese es mi deseo.<br><small>7 de diciembre de 2027</small></blockquote></div>';
+      '</div><div role="status"><blockquote hidden>Cara mia, ojalá el próximo 7 de diciembre podamos prender las velitas juntos. Ese es uno de los miles de deseos que tengo junto a ti.<br><small>7 de diciembre de 2027</small></blockquote></div>';
     const buttons = [...page.querySelectorAll('button')];
     for (const button of buttons) {
       button.addEventListener('click', () => {
@@ -347,152 +352,128 @@
   }
 
   function portrait(page, context) {
-    page.innerHTML = '<p>Dibújame en 20 segundos y de un solo trazo. La tinta aparecerá cuando termines. También puedes dibujar con las flechas.</p>' +
-      '<p class="acta-counter"><output aria-live="off" aria-label="Segundos restantes">20</output> s</p>' +
-      '<div class="acta-drawing-frame"><canvas width="480" height="330" tabindex="0" aria-label="Papel para dibujar. Las flechas mueven el lápiz. Pulsa Enter para terminar."></canvas></div>' +
-      '<div class="acta-actions"><button type="button" data-draw>Empezar</button><button type="button" data-save hidden>Guardar dibujo</button></div>' +
-      '<p class="acta-status" role="status"></p>';
+    page.innerHTML = `<p>Amorcito, dibújame como me recuerdas. Tómate tu tiempo y levanta el lápiz cada vez que quieras.</p>
+      <div class="acta-drawing-frame"><canvas width="720" height="495" tabindex="0" aria-label="Papel para dibujar. Usa las flechas para mover el lápiz y espacio para levantarlo o bajarlo."></canvas><span class="acta-pencil" hidden></span></div>
+      <div class="acta-actions"><button type="button" data-send disabled>Enviarte mi dibujo</button><button type="button" data-save disabled>Guardar dibujo</button></div>
+      <p class="acta-status" role="status"></p>`;
     const canvas = page.querySelector('canvas');
-    const frame = canvas.parentElement;
     const brush = canvas.getContext('2d');
-    const start = page.querySelector('[data-draw]');
+    const cursor = page.querySelector('.acta-pencil');
+    const send = page.querySelector('[data-send]');
     const save = page.querySelector('[data-save]');
-    const output = page.querySelector('output');
     const status = page.querySelector('[role="status"]');
-    let timer;
-    let deadline;
-    let pointer;
-    let mode;
-    let phase = 'ready';
-    let point;
-    let drew;
+    brush.fillStyle = '#fff9e9';
+    brush.fillRect(0, 0, canvas.width, canvas.height);
+    brush.strokeStyle = '#543343';
+    brush.lineWidth = 4;
+    brush.lineCap = 'round';
+    let point = { x: canvas.width / 2, y: canvas.height / 2 };
+    let pointer = null;
+    let penDown = true;
 
-    function resetPaper() {
-      brush.fillStyle = '#fff9e9';
-      brush.fillRect(0, 0, canvas.width, canvas.height);
-      brush.strokeStyle = '#452a37';
-      brush.lineWidth = 3.5;
-      brush.lineCap = 'round';
-    }
-
-    function begin() {
-      resetPaper();
-      phase = 'drawing';
-      mode = undefined;
-      pointer = undefined;
-      point = { x: 240, y: 165 };
-      drew = false;
-      frame.classList.add('acta-drawing-blind');
-      start.textContent = 'Terminar dibujo';
-      save.hidden = true;
-      status.textContent = 'El lápiz está listo.';
-      deadline = performance.now() + 20000;
-      output.textContent = 20;
-      timer = setInterval(() => {
-        const seconds = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
-        if (Number(output.textContent) !== seconds) output.textContent = seconds;
-        if (!seconds) finish();
-      }, 120);
-      canvas.focus();
-    }
-
-    function finish() {
-      if (phase !== 'drawing') return;
-      clearInterval(timer);
-      phase = 'done';
-      frame.classList.remove('acta-drawing-blind');
-      start.textContent = 'Volver a dibujar';
-      save.hidden = !drew;
-      status.textContent = drew ? 'Aquí está tu retrato.' : 'El papel quedó en blanco. Puedes volver a intentarlo.';
-      if (document.activeElement === canvas) start.focus();
-    }
-
-    function draw(next) {
+    function mark(next) {
       brush.beginPath();
       brush.moveTo(point.x, point.y);
       brush.lineTo(next.x + 0.01, next.y);
       brush.stroke();
-      point = next;
-      drew = true;
+      send.disabled = save.disabled = false;
     }
-
-    resetPaper();
-    start.addEventListener('click', () => phase === 'drawing' ? finish() : begin());
-    canvas.addEventListener('pointerdown', (event) => {
-      if (phase !== 'drawing' || mode || event.button !== 0) return;
-      mode = 'pointer';
+    canvas.onpointerdown = event => {
+      if (pointer !== null || event.button !== 0) return;
       pointer = event.pointerId;
       canvas.setPointerCapture(pointer);
+      cursor.hidden = true;
       point = canvasPoint(canvas, event);
-      draw(point);
-    });
-    canvas.addEventListener('pointermove', (event) => {
-      if (phase === 'drawing' && event.pointerId === pointer) draw(canvasPoint(canvas, event));
-    });
-    canvas.addEventListener('lostpointercapture', (event) => {
-      if (event.pointerId === pointer) finish();
-    });
-    canvas.addEventListener('keydown', (event) => {
-      if (phase !== 'drawing' || mode === 'pointer') return;
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        finish();
-        return;
-      }
-      const move = { ArrowUp: [0, -8], ArrowDown: [0, 8], ArrowLeft: [-8, 0], ArrowRight: [8, 0] }[event.key];
-      if (!move) return;
+      mark(point);
+    };
+    canvas.onpointermove = event => {
+      if (event.pointerId !== pointer) return;
+      const next = canvasPoint(canvas, event);
+      mark(next);
+      point = next;
+    };
+    canvas.onlostpointercapture = event => {
+      if (event.pointerId === pointer) pointer = null;
+    };
+    canvas.onblur = () => { cursor.hidden = true; };
+    canvas.onkeydown = event => {
+      if (pointer !== null) return;
+      const step = { ArrowUp:[0,-7], ArrowDown:[0,7], ArrowLeft:[-7,0], ArrowRight:[7,0] }[event.key];
+      if (!step && event.key !== ' ') return;
       event.preventDefault();
-      mode = 'keyboard';
-      draw({
-        x: Math.max(2, Math.min(canvas.width - 2, point.x + move[0])),
-        y: Math.max(2, Math.min(canvas.height - 2, point.y + move[1])),
-      });
-    });
-    save.addEventListener('click', () => {
-      const download = document.createElement('a');
-      download.href = canvas.toDataURL('image/png');
-      download.download = 'mi-retrato-a-ciegas.png';
-      download.click();
-      context.notificar('El retrato está listo para guardar.');
-    });
-    return () => clearInterval(timer);
+      if (step) {
+        const next = { x:Math.max(2, Math.min(canvas.width-2, point.x+step[0])), y:Math.max(2, Math.min(canvas.height-2, point.y+step[1])) };
+        if (penDown) mark(next);
+        point = next;
+      } else {
+        penDown = !penDown;
+        status.textContent = penDown ? 'Lápiz sobre el papel.' : 'Lápiz levantado.';
+      }
+      cursor.style.left = (point.x / canvas.width * 100) + '%';
+      cursor.style.top = (point.y / canvas.height * 100) + '%';
+      cursor.hidden = false;
+    };
+    const nombre = 'retrato-para-heber.png';
+    function guardarDibujo() {
+      const enlace = document.createElement('a');
+      enlace.href = canvas.toDataURL('image/png');
+      enlace.download = nombre;
+      enlace.click();
+    }
+    save.onclick = guardarDibujo;
+    send.onclick = async () => {
+      // Preparar el archivo dentro del gesto conserva la activación del menú nativo.
+      const bytes = Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]), c => c.charCodeAt(0));
+      const archivo = new File([bytes], nombre, {type:'image/png'});
+      const datos = {files:[archivo], title:'Mi retrato para ti'};
+      if (navigator.canShare?.(datos)) {
+        try { await navigator.share(datos); return; }
+        catch (error) { if (error.name === 'AbortError') return; }
+      }
+      guardarDibujo();
+      context.notificar('Adjunta el PNG descargado en nuestro chat para enviármelo.');
+    };
   }
 
-  function recipe(page) {
-    page.innerHTML = '<article class="acta-recipe"><div class="acta-recipe-intro"><div><p class="acta-eyebrow">Para dos personas</p>' +
-      '<h3>Arepas de pollo y queso</h3></div><div class="acta-arepa" aria-hidden="true"><span></span></div></div>' +
-      '<h4>Ingredientes</h4><ul>' +
-      '<li>1 taza de harina de maíz precocida</li><li>1¼ tazas de agua tibia</li>' +
-      '<li>¼ cucharadita de sal y 1 cucharadita de aceite</li>' +
-      '<li>150 g de pollo cocido y desmechado</li><li>80 g de queso que se derrita, rallado</li></ul>' +
-      '<h4>Preparación</h4><ol><li>Disuelve la sal en el agua. Agrega la harina poco a poco y amasa hasta que no queden grumos. Deja reposar 5 minutos.</li>' +
-      '<li>Forma dos arepas de unos 2 cm de grosor. Úntalas con aceite y cocínalas en una sartén a fuego medio, de 5 a 7 minutos por lado, hasta que se doren.</li>' +
-      '<li>Ábrelas por un costado, rellénalas con pollo y queso y vuelve a ponerlas en la sartén, tapadas y a fuego bajo, hasta que el queso se derrita.</li></ol></article>';
+  function invitacion(page) {
+    page.innerHTML = `<article class="acta-cita">
+      <span class="acta-boleto">Entrada para dos</span>
+      <h3>Cena y noche de películas</h3>
+      <p>Amorcito, te invito a una cita. Quiero que preparemos algo rico para los dos, escojamos una película contigo y reírnos a carcajadas.</p>
+      <div class="acta-talon"><span>Para ti, Cara mia</span><span aria-hidden="true">♡</span></div>
+    </article>`;
   }
 
-  function story(page) {
-    page.innerHTML = '<form class="acta-story-form"><p>Escribe tres palabras para inventar una aventura.</p>' +
-      '<label>Un animal <input name="animal" placeholder="Un pingüino" maxlength="45" required></label>' +
-      '<label>Un lugar <input name="place" placeholder="La Luna" maxlength="65" required></label>' +
-      '<label>Un verbo <input name="verb" placeholder="Bailar" maxlength="45" required></label>' +
-      '<button type="submit">Leer nuestro cuento</button></form><div class="acta-story acta-letter" hidden tabindex="-1"><h3>El partido imposible</h3><p></p></div>';
-    const form = page.querySelector('form');
-    const result = page.querySelector('.acta-story');
-    form.addEventListener('input', (event) => event.target.setCustomValidity?.(''));
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const fields = [...form.querySelectorAll('input')];
-      for (const field of fields) {
-        if (field.value.trim()) continue;
-        field.setCustomValidity('Escribe algo para seguir con el cuento.');
-        field.reportValidity();
-        return;
-      }
-      const [animal, place, verb] = fields.map((field) => field.value.trim());
-      result.querySelector('p').textContent = 'Estábamos jugando tenis de mesa cuando la pelota rebotó tres veces y abrió un portal. El letrero decía «' + place + '». Al cruzar, un árbitro con silbato se presentó así: «' + animal + '». Nos retó a conjugar «' + verb + '» mientras hacíamos el saque. Nos dio tanta risa que fallamos el saque y la pelota abrió otro portal. ¿Dónde terminamos? En Parque Playa, tú y yo, todavía riéndonos.';
-      result.hidden = false;
-      result.focus();
-    });
+  function postal(page, context) {
+    const flores = ['gerbera', 'lirio', 'girasol', 'orquídea', 'peonía', 'rosa'];
+    page.innerHTML = `<p>Escoge tres flores para decorar nuestra postal. Puedes repetir tus favoritas.</p>
+      <article class="acta-postal"><span>Para nosotros</span><div class="acta-jardin"></div><p>De todas las formas en que pudo empezar nuestra historia, me encanta que fuera al otro lado de una mesa de ping-pong.</p></article>
+      <div class="acta-sellos" role="group" aria-label="Flores para estampar"></div>
+      <div class="acta-actions"><button type="button" data-quitar disabled>Quitar la última flor</button></div>
+      <p role="status" class="acta-status"></p>`;
+    const jardin = page.querySelector('.acta-jardin');
+    const sellos = page.querySelector('.acta-sellos');
+    const quitar = page.querySelector('[data-quitar]');
+    const estado = page.querySelector('[role="status"]');
+    function actualizar() {
+      const n = jardin.childElementCount;
+      for (const boton of sellos.children) boton.disabled = n === 3;
+      quitar.disabled = n === 0;
+      estado.textContent = n === 3 ? 'Nuestra postal está lista.' : n + ' de 3 flores.';
+    }
+    for (const flor of flores) {
+      const boton = document.createElement('button');
+      boton.type = 'button';
+      boton.textContent = flor[0].toUpperCase() + flor.slice(1);
+      boton.onclick = () => {
+        jardin.insertAdjacentHTML('beforeend', context.flor(flor));
+        jardin.lastElementChild.alt = flor;
+        actualizar();
+        if (jardin.childElementCount === 3) quitar.focus();
+      };
+      sellos.append(boton);
+    }
+    quitar.onclick = () => { jardin.lastElementChild?.remove(); actualizar(); if (quitar.disabled) sellos.firstElementChild.focus(); };
   }
 
   function voice(page, context) {
@@ -503,6 +484,11 @@
       '</audio><div class="acta-actions"><button type="button" data-replay>Volver al principio</button></div><p class="acta-status" role="status"></p></div>';
     const audio = page.querySelector('audio');
     const sources = [...audio.querySelectorAll('source')];
+    const onda = page.querySelector('.acta-soundwave');
+    audio.addEventListener('playing', () => onda.classList.add('sonando'));
+    for (const evento of ['pause','ended','waiting','error']) {
+      audio.addEventListener(evento, () => onda.classList.remove('sonando'));
+    }
     const replay = page.querySelector('[data-replay]');
     const status = page.querySelector('[role="status"]');
     function unavailable() {
@@ -532,26 +518,8 @@
     };
   }
 
-  function room(page) {
-    page.innerHTML = '<p>Hay una pista en el escritorio. Explora la habitación.</p>' +
-      '<div class="acta-room"><div class="acta-room-window" aria-hidden="true"></div>' +
-      '<div class="acta-room-lamp" aria-hidden="true"></div><div class="acta-room-desk" aria-hidden="true"></div>' +
-      '<button class="acta-desk-note" type="button" aria-label="Leer la nota del escritorio">Nota</button>' +
-      '<button class="acta-book" type="button" aria-controls="acta-room-paper" aria-expanded="false" disabled>Libro</button></div>' +
-      '<p class="acta-status" role="status"></p><div id="acta-room-paper" class="acta-room-paper" hidden tabindex="-1">Te amo 3 millones</div>';
-    const note = page.querySelector('.acta-desk-note');
-    const book = page.querySelector('.acta-book');
-    const hint = page.querySelector('.acta-status');
-    const paper = page.querySelector('.acta-room-paper');
-    note.addEventListener('click', () => {
-      hint.textContent = 'La nota dice «Busca entre las páginas del libro verde».';
-      book.disabled = false;
-    });
-    book.addEventListener('click', () => {
-      paper.hidden = false;
-      book.setAttribute('aria-expanded', 'true');
-      paper.focus();
-    });
+  function familiaStark(page) {
+    page.innerHTML = '<figure class="acta-vineta"><img src="assets/laminas/iron-man-y-morgan.svg" alt="Iron Man le da la mano a su hija Morgan junto al lago. Ella piensa: Te quiero 3 millones."></figure>';
   }
 
   function stars(page) {
@@ -596,6 +564,7 @@
       if (bonus) {
         star.classList.add('acta-bonus');
         star.innerHTML = '<img src="assets/fotos/estrella.jpg" alt="">';
+        star.firstElementChild.onerror = () => { star.textContent = '★'; };
       } else {
         star.textContent = '✦';
       }
@@ -680,14 +649,14 @@
 
   function poem(page, context) {
     const verses = [
-      'Gabriela, si cierro los ojos,',
-      'Aún te veo al otro lado de la mesa.',
-      'Basta que alguien diga «Parque Playa» para',
-      'Recordar el día que te pedí que fueras mi novia.',
-      'Imagino un diciembre contigo.',
-      'En la ventana hay dos velitas.',
-      'La primera la prendes tú.',
-      'A mí déjame la otra, Cara mia.',
+      'Gracias por reírte de mis chistes malos,',
+      'Aunque ya te los sepas de memoria.',
+      'Bastó una mirada y una sonrisa:',
+      'Resulta que era ahí donde quería quedarme.',
+      'Incluso un martes cualquiera me ilusiona,',
+      'Es que en mi cabeza siempre estás tú.',
+      'Llega diciembre y no pido nada:',
+      'A ti ya te tengo, y con eso me alcanza y me sobra. TE AMO.',
     ];
     page.innerHTML = '<div class="acta-letter acta-poem"><div class="acta-verses">' +
       verses.map((line) => '<p><span>' + line[0] + '</span>' + line.slice(1) + '</p>').join('') +
