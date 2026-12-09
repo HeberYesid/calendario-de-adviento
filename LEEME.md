@@ -4,11 +4,11 @@ Abre **index.html** en un navegador para ver el álbum en tu equipo. El índice 
 
 El disco del día 3 reproduce la canción de JVKE y Leon Leiden desde `assets/audio/dia-03.mp3`. Tócalo para reproducir o pausar. También puedes avanzar con el control de audio, incluso sin conexión.
 
-## Materiales de la copia local
+## Materiales incluidos en el sitio
 
-| Día | Archivo que debes colocar |
+| Día | Archivo publicado |
 | --- | --- |
-| 9 · Nota de voz | `assets/audio/dia-09.m4a` o `assets/audio/dia-09.mp3` |
+| 9 · Nota de voz | `assets/audio/dia-09.mp3` |
 | 15 · Piedra, papel o tijera | `assets/videos/piedra.mp4`, `assets/videos/papel.mp4` y `assets/videos/tijera.mp4` |
 | 20 · Cristo Rey | `assets/fotos/mirador-cristo-rey.jpg` |
 
@@ -22,6 +22,6 @@ El sitio público está en https://heberyesid.github.io/calendario-de-adviento/.
 
 El botón de la invitación envía la carta al Apps Script configurado y muestra la confirmación cuando el servicio devuelve `ok: true` y la fecha prevista. Para el envío, el propietario debe tener instalado el activador de `sendDueLetters` en Apps Script. El enlace privado permite escribir a quien lo conozca.
 
-El repositorio público incluye el código, las dedicatorias, las ilustraciones botánicas y la música de fondo. Para completar una copia recién clonada con tus materiales, crea las carpetas correspondientes y coloca la foto del día 2 en `assets/fotos/bajo-las-luces.jpg`, el recorte para el juego del día 11 en `assets/fotos/estrella.jpg` y la canción del día 3 en `assets/audio/dia-03.mp3`. Git excluye esos archivos, las grabaciones y las capturas.
+El repositorio público incluye las fotos, canciones y videos que usan las actividades. Git sigue excluyendo las capturas y los archivos nuevos que se añadan a las carpetas de medios.
 
 El dispositivo guarda las marcas de lectura. El calendario también protege los enlaces directos durante el uso normal. Como el regalo es una web estática, cambiar el reloj o inspeccionar sus archivos permite descubrir sorpresas futuras.

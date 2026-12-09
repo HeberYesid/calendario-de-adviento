@@ -480,7 +480,7 @@
     page.innerHTML = '<div class="acta-letter acta-voice"><div class="acta-soundwave" aria-hidden="true">' +
       [11, 24, 36, 54, 31, 46, 61, 34, 42, 23, 11].map((height) => '<i style="--bar-height:' + height + 'px"></i>').join('') +
       '</div><p class="acta-script">Te dejé unas palabras, Cara mia.</p><audio controls preload="metadata" aria-label="Nota de voz de Heber">' +
-      '<source src="assets/audio/dia-09.m4a" type="audio/mp4"><source src="assets/audio/dia-09.mp3" type="audio/mpeg">' +
+      '<source src="assets/audio/dia-09.mp3" type="audio/mpeg"><source src="assets/audio/dia-09.m4a" type="audio/mp4">' +
       '</audio><div class="acta-actions"><button type="button" data-replay>Volver al principio</button></div><p class="acta-status" role="status"></p></div>';
     const audio = page.querySelector('audio');
     const sources = [...audio.querySelectorAll('source')];
